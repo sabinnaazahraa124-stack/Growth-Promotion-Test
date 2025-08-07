@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator GPT (Growth Promotion Test)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 550px;
+      margin: 40px auto;
+      background-color: #f2f2f2;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    #hasil {
+      margin-top: 25px;
+      padding: 15px;
+      background-color: #ecf0f1;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Kalkulator GPT (Growth Promotion Test)</h2>
+
+  <label for="mikroba">Pilih Mikroorganisme:</label>
+  <select id="mikroba">
+    <option value="Staphylococcus aureus">1. Staphylococcus aureus</option>
+    <option value="Pseudomonas aeroginosa">2. Pseudomonas aeroginosa</option>
+    <option value="Bacillus subtilis">3. Bacillus subtilis</option>
+    <option value="Candida albicans">4. Candida albicans</option>
+    <option value="Aspergillus brasiliensis">5. Aspergillus brasiliensis</option>
+    <option value="Leifsonia Aquatica">6. Leifsonia Aquatica</option>
+    <option value="Eschericia Coli">7. Eschericia Coli</option>
+  </select>
+
+  <label>Koloni Uji 1:</label>
+  <input type="number" id="uji1">
+
+  <label>Koloni Uji 2:</label>
+  <input type="number" id="uji2">
+
+  <label>Koloni Kontrol 1:</label>
+  <input type="number" id="kontrol1">
+
+  <label>Koloni Kontrol 2:</label>
+  <input type="number" id="kontrol2">
+
+  <button onclick="hitungGPT()">Hitung GPT</button>
+
+  <div id="hasil"></div>
+
+  <script>
+    function hitungGPT() {
+      const mikroba = document.getElementById('mikroba').value;
+      const uji1 = parseFloat(document.getElementById('uji1').value) || 0;
+      const uji2 = parseFloat(document.getElementById('uji2').value) || 0;
+      const kontrol1 = parseFloat(document.getElementById('kontrol1').value) || 0;
+      const kontrol2 = parseFloat(document.getElementById('kontrol2').value) || 0;
+
+      const totalUji = uji1 + uji2;
+      const totalKontrol = kontrol1 + kontrol2;
+
+      const hasilDiv = document.getElementById('hasil');
+
+      if (totalKontrol === 0) {
+        hasilDiv.innerText = "Error: Koloni kontrol tidak boleh nol.";
+        return;
+      }
+
+      const gpt = (totalUji / totalKontrol) * 100;
+      const status = (gpt >= 50 && gpt <= 200) ? "✅ PASSED" : "❌ NOT PASSED";
+
+      hasilDiv.innerHTML = `
+        Mikroorganisme: <strong>${mikroba}</strong><br>
+        GPT: <strong>${gpt.toFixed(2)}%</strong><br>
+        Status: <strong>${status}</strong>
+      `;
+    }
+  </script>
+
+</body>
+</html>
